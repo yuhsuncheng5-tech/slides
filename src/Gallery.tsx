@@ -52,7 +52,7 @@ function DeckCard({ entry, immediate }: {
     observer.observe(root.current!);
     return () => { alive = false; observer.disconnect(); };
   }, [entry]);
-  const href = sitePath(`${entry.id}?start=1`);
+  const href = entry.id === 'sitcon-dlm' ? sitePath('?deck=sitcon-dlm&start=1') : sitePath(`${entry.id}?start=1`);
   const surrounding = deck && entry.coverMosaic
     ? entry.coverMosaic.filter(id => id !== deck.slides[0].id && deck.slides.some(slide => slide.id === id)).slice(0, 8).map(slideId => ({ slideId }))
     : [];

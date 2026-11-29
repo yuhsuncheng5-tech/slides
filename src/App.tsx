@@ -24,7 +24,14 @@ function Status({ title, description }: { title: string; description: string }) 
 }
 
 export function App() {
-  const [route] = useState(() => ({ pathname: routePath(location.pathname), fresh: new URLSearchParams(location.search).get('start') === '1' }));
+  const [route] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    const pathname = routePath(location.pathname);
+    // GitHub Pages serves the site root with HTTP 200 on a direct reload.
+    // Keep existing path-based links working via the Pages 404 fallback.
+    const deck = pathname === '/' ? params.get('deck') : null;
+    return { pathname: deck ? `/${deck}` : pathname, fresh: params.get('start') === '1' };
+  });
   useEffect(() => {
     if (route.pathname === '/presenter') { location.replace(sitePath()); return; }
   }, [route]);

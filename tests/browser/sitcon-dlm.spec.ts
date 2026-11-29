@@ -1,5 +1,13 @@
 import { test, expect } from '@playwright/test';
 
+test('root query link opens the deck and survives reload', async ({page}) => {
+  await page.goto('/?deck=sitcon-dlm&start=1');
+  const slide=page.locator('.page-incoming .dlm-slide');
+  await expect(slide).toHaveAttribute('data-slide-id','S01');
+  await page.reload();
+  await expect(slide).toHaveAttribute('data-slide-id','S01');
+});
+
 test('S04 completes AR before revealing the diffusion trajectory, including in reverse', async ({page}) => {
   await page.goto('/sitcon-dlm?start=1');
   await expect(page.locator('.page-incoming .dlm-slide')).toHaveAttribute('data-slide-id','S01');
