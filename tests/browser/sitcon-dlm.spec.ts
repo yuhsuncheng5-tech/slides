@@ -168,16 +168,24 @@ test.describe('motion enabled', () => {
   });
 });
 
-test('main presentation ends at Thank you while references stay accessible', async ({page}) => {
+test('appendix and references precede the final Thank you slide', async ({page}) => {
   await page.goto('/sitcon-dlm?start=1');
   const slide=page.locator('.page-incoming .dlm-slide');
   await expect(slide).toHaveAttribute('data-slide-id','S01');
+  await page.keyboard.press('o'); await page.locator('[data-target="appendix-title"]').click();
+  await expect(slide.getByRole('heading',{name:'Appendix'})).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(slide).toHaveAttribute('data-slide-id','A01');
+  await page.keyboard.press('o'); await page.locator('[data-target="refs"]').click();
+  await expect(slide).toHaveAttribute('data-slide-id','refs');
+  for(let i=0;i<6;i++) await page.keyboard.press('ArrowRight');
+  await expect(slide).toHaveAttribute('data-slide-id','S46');
+  await page.keyboard.press('ArrowLeft');
+  await expect(slide).toHaveAttribute('data-slide-id','refs');
   await page.keyboard.press('o'); await page.locator('[data-target="S46"]').click();
   await expect(slide).toHaveAttribute('data-slide-id','S46');
   await page.keyboard.press('ArrowRight'); await page.keyboard.press('PageDown');
   await expect(slide).toHaveAttribute('data-slide-id','S46');
-  await page.keyboard.press('o'); await page.locator('[data-target="refs"]').click();
-  await expect(slide).toHaveAttribute('data-slide-id','refs');
 });
 
 test('fullscreen can be entered and exited without losing the slide', async ({page}) => {
