@@ -79,8 +79,8 @@ function PlayerView() {
         <IconButton label="上一頁（Page Up）" secondary onClick={actions.previousSlide} disabled={index === 0}><ChevronFirst size={20}/></IconButton>
         <IconButton label="上一步（←）" onClick={actions.previous} disabled={index === 0 && state.step === 0}><ArrowLeft size={22}/></IconButton>
         <div className="nav-position"><strong>{String(index + 1).padStart(2, '0')}</strong><span>/ {deck.slides.length}</span></div>
-        <IconButton label="下一步（→ / Space）" onClick={actions.next} disabled={index === deck.slides.length - 1 && state.step === slide.steps - 1}><ArrowRight size={22}/></IconButton>
-        <IconButton label="下一頁（Page Down）" secondary onClick={actions.nextSlide} disabled={index === deck.slides.length - 1}><ChevronLast size={20}/></IconButton>
+        <IconButton label="下一步（→ / Space）" onClick={actions.next} disabled={(index === deck.slides.length - 1 || slide.id === deck.stopAfter) && state.step === slide.steps - 1}><ArrowRight size={22}/></IconButton>
+        <IconButton label="下一頁（Page Down）" secondary onClick={actions.nextSlide} disabled={index === deck.slides.length - 1 || slide.id === deck.stopAfter}><ChevronLast size={20}/></IconButton>
         <div className="step-dots" aria-label={`步驟 ${state.step + 1} / ${slide.steps}`}>{Array.from({ length: slide.steps }, (_, i) => <span className={i <= state.step ? 'active' : ''} key={i}/>)}</div>
         <div className="control-divider"/>
         <IconButton label={fullscreen ? '離開全螢幕（F）' : '全螢幕（F）'} onClick={() => void toggleFullscreen()}>{fullscreen ? <Minimize size={20}/> : <Maximize size={20}/>}</IconButton>

@@ -9,6 +9,7 @@ export type DeckEntry = {
 };
 
 export const deckEntries: DeckEntry[] = [
+  { id: 'sitcon-dlm', title: 'Parallelizing the Unparallelizable: Systems for Diffusion LMs', load: () => import('../decks/sitcon-dlm/deck').then(module => module.sitconDlm) },
   {
     id: 'system-is-all-you-need', title: 'System Is All You Need',
     load: () => import('../decks/System-Is-All-You-Need/deck').then(module => module.systemIsAllYouNeed),

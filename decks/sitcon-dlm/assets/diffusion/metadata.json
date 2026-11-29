@@ -1,0 +1,39 @@
+{
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "model_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "model_license": "CreativeML OpenRAIL-M",
+  "prompt": "A golden retriever wearing a transparent astronaut helmet, sitting on a grassy field, candid realistic photography, natural light",
+  "negative_prompt": "illustration, cartoon, text, watermark, distorted",
+  "seed": 4815,
+  "scheduler": "DDIMScheduler",
+  "num_inference_steps": 30,
+  "guidance_scale": 7.5,
+  "resolution": [
+    512,
+    512
+  ],
+  "dtype": "float16",
+  "capture_steps": [
+    0,
+    1,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "scheduler_timesteps": {
+    "1": 958,
+    "5": 826,
+    "10": 661,
+    "15": 496,
+    "20": 331,
+    "25": 166,
+    "30": 1
+  },
+  "method": "VAE decode of step-end latents from one run; step 0 is the initial latent",
+  "diffusers": "0.35.2",
+  "transformers": "4.57.6",
+  "torch": "2.11.0+cu128"
+}

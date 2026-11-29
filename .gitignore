@@ -27,6 +27,7 @@ coverage/
 __pycache__/
 *.py[cod]
 .venv/
+.venv-diffusion/
 venv/
 .pytest_cache/
 .mypy_cache/

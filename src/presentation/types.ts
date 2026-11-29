@@ -40,6 +40,8 @@ export type DeckDefinition = {
   previews: readonly { slideId: SlideId; step?: number }[];
   RenderSlide: ComponentType<SlideRenderProps>;
   chapters?: readonly { id: string; title: string; slideId: SlideId }[];
+  /** Stop linear playback here; subsequent slides remain available by direct jump. */
+  stopAfter?: SlideId;
   handout?: { title: string; href: string };
   transition?: TransitionDefinition | false;
   /** Set for decks whose page poses should land immediately and animate only on manual steps. */
@@ -65,5 +67,7 @@ export function defineDeck<T extends DeckDefinition>(deck: T): T {
     if (!slide || (preview.step !== undefined && (!Number.isInteger(preview.step) || preview.step < 0 || preview.step >= slide.steps)))
       throw new Error(`Invalid preview in deck ${deck.id}.`);
   }
+  if (deck.stopAfter !== undefined && !deck.slides.some(slide => slide.id === deck.stopAfter))
+    throw new Error(`Invalid playback boundary in deck ${deck.id}.`);
   return deck;
 }

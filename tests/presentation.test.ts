@@ -8,6 +8,13 @@ const deck = defineDeck({ id: 'test', title: 'Test', version: 2, size: { width: 
 });
 
 describe('shared navigation', () => {
+  it('stops the main flow at an optional boundary while retaining direct appendix access', () => {
+    const withAppendix = defineDeck({ ...deck, stopAfter: 'end', slides: [...deck.slides, { id: 'appendix', title: 'Appendix', steps: 1 }] });
+    const end = { ...initialState(withAppendix), slideId: 'end' };
+    expect(reduce(withAppendix, end, { type: 'next' })).toBe(end);
+    expect(reduce(withAppendix, end, { type: 'nextSlide' })).toBe(end);
+    expect(reduce(withAppendix, end, { type: 'jump', id: 'appendix' }).slideId).toBe('appendix');
+  });
   it('walks steps and pages, reverses from the completed previous page, and respects boundaries', () => {
     let state = initialState(deck);
     const points: [string, number][] = [['intro', 0], ['intro', 1], ['intro', 2], ['end', 0]];

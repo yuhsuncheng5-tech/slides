@@ -13,9 +13,9 @@ export function reduce(deck: DeckDefinition, state: PlaybackState, action: Navig
     return slide ? { ...state, slideId: slide.id, step: last ? slide.steps - 1 : 0 } : state;
   };
   switch (action.type) {
-    case 'next': return state.step < current.steps - 1 ? { ...state, step: state.step + 1 } : go(index + 1);
+    case 'next': return state.step < current.steps - 1 ? { ...state, step: state.step + 1 } : current.id === deck.stopAfter ? state : go(index + 1);
     case 'previous': return state.step > 0 ? { ...state, step: state.step - 1 } : go(index - 1, true);
-    case 'nextSlide': return go(index + 1);
+    case 'nextSlide': return current.id === deck.stopAfter ? state : go(index + 1);
     case 'previousSlide': return go(index - 1);
     case 'jump': return go(deck.slides.findIndex(slide => slide.id === action.id));
     case 'restart': return { ...initialState(deck), generation: state.generation + 1 };
